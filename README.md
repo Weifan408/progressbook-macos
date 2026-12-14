@@ -2,9 +2,9 @@
 
 [English](#english) · [简体中文](#简体中文) · [User guide](Scripts/Guide.en.html) · [使用手册](Scripts/Guide.html)
 
-![Projects overview with sample data for Star Harbor and TD · 项目总览，展示星港物语与 TD 的示例数据](docs/images/ProgressBook-Projects.png)
-
 ## English
+
+![Projects overview with sample data for Star Harbor and TD](docs/images/ProgressBook-Projects-en.png)
 
 ProgressBook is an offline macOS app for developers who want to plan a release, focus on one task and keep a searchable record of what changed. Built with SwiftUI and AppKit. No account or third-party dependencies required.
 
@@ -36,6 +36,8 @@ The library lives in `~/Library/Application Support/ProgressBook/`. Export a bac
 Keep backups, reports and `.progressbook/` private. They may contain plaintext project details. Review local paths in generated `AGENTS.md` rules before committing. Processes with write access to a linked folder can submit progress events.
 
 ## 简体中文
+
+![项目总览，展示星港物语与 TD 的示例数据](docs/images/ProgressBook-Projects.png)
 
 进度簿是一款面向个人开发者的 macOS 离线项目管理工具。从规划版本、专注执行到复盘交付，都能在本机完成。使用 SwiftUI 和 AppKit 开发，无需账号或第三方依赖。
 
