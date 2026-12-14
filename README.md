@@ -2,6 +2,8 @@
 
 [English](#english) · [简体中文](#简体中文) · [User guide](Scripts/Guide.en.html) · [使用手册](Scripts/Guide.html)
 
+![Projects overview with sample data for Star Harbor and TD · 项目总览，展示星港物语与 TD 的示例数据](docs/images/ProgressBook-Projects.png)
+
 ## English
 
 ProgressBook is an offline macOS app for developers who want to plan a release, focus on one task and keep a searchable record of what changed. Built with SwiftUI and AppKit. No account or third-party dependencies required.
