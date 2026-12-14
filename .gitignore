@@ -1,0 +1,14 @@
+.build/
+dist/
+.DS_Store
+.swiftpm/
+.progressbook/
+.env
+.env.*
+*.xcuserstate
+xcuserdata/
+book.json*
+Backups/
+*.p12
+*.pem
+*.key

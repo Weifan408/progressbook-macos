@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProgressBook 1.1 · User Guide</title>
+<style>
+:root{color-scheme:light dark;--ink:#16233d;--soft:#516079;--blue:#145ec2;--wash:#ecf4ff;--line:#d8e0ed}
+@media(prefers-color-scheme:dark){:root{--ink:#eef3ff;--soft:#b8c5dd;--blue:#8ac0ff;--wash:#172942;--line:#36435a}}
+body{font:16px/1.85 -apple-system,"PingFang SC",sans-serif;color:var(--ink);max-width:760px;margin:4rem auto;padding:0 6%}
+h1{font-size:2.2rem;line-height:1.2;margin:.45em 0}h2{font-size:1.36rem;border-top:1px solid var(--line);padding-top:1.25em;margin-top:2em}
+aside{background:var(--wash);padding:1em 1.35em;border-radius:13px} a,small{color:var(--blue);font-weight:600}nav{display:flex;flex-wrap:wrap;gap:1em}
+p,li{color:var(--soft)}strong{color:var(--ink)}li+li{margin-top:.6rem}ul,ol{padding-left:1.5em}code{overflow-wrap:anywhere}kbd{border:1px solid var(--line);border-radius:5px;padding:.15em .5em;font-family:inherit;white-space:nowrap}
+@media print{body{margin:0;font-size:11pt}nav{display:none}h2{break-after:avoid}}
+</style>
+<header id="top"><a href="Guide.html" lang="zh-Hans">简体中文</a> · <small>ProgressBook 1.1.0 / macOS</small>
+<h1>Plan your first day</h1>
+<p>Plan projects, track work and review your time offline. No account required.</p></header>
+<nav><a href="#start">Setup</a><a href="#plan">Planning</a><a href="#log">Focus</a><a href="#sync">Codex sync</a><a href="#review">Reports</a><a href="#backup">Backups</a><a href="#keys">Shortcuts</a></nav>
+<h2 id="start">Install and get started</h2>
+<p>Use macOS 13 or later and a build for your Mac. Quit any older copy. Open the disk image or extract the ZIP and drag the app to Applications. Local builds are ad hoc signed and have no Apple notarization. To change languages, open System Settings → General → Language &amp; Region → Applications, select ProgressBook, choose English or Simplified Chinese and relaunch. Existing content stays in its original language.</p>
+<p>Enter a project name and choose a blank project or a template for game development, software development or general work. Each template includes eight stages and sixteen tasks. To explore first, leave the name blank and select the Star Harbor sample. Right-click it to move it to Trash later. Reopen this screen from Help → Welcome.</p>
+<aside><strong>Try it</strong> Create “Friday demo”. Press <kbd>⌘N</kbd> to add “Prepare slides”. Right-click and add it to today. Open the task, choose Log progress, set 40% and enter “Rehearse with a colleague” as your next step. Save and open Journal.</aside>
+<h2 id="plan">Plan projects and days</h2>
+<ul>
+<li>Choose Customize on the dashboard or right-click a card to collapse or hide it. Top priority suggests actionable tasks based on urgency and priority, including work outside today’s plan.</li>
+<li>Right-click a project to pin, archive or save it as a template. Add tasks with the plus button beside a stage. Drag handles to reorder or move between stages. Right-click a task to add subtasks. Parents and projects use weighted leaf progress. A three-point task at 80% and a one-point task at zero give 60% overall.</li>
+<li>In Tasks, choose Select, select open leaf tasks and pick a date to add or remove them. Due dates are independent. Due tasks can still appear in Today. Check the week in Calendar &amp; Week.</li>
+<li>Drag cards on the board to change status. Double-click tasks in Gantt to edit dates. While waiting on prerequisites, log work without advancing progress. Clear a resolved blocker in Log progress.</li>
+<li>Add tags and repeat rules in the task editor. Due occurrences are created at launch, on return or when the day changes. To stop, edit the latest task and select Never.</li></ul>
+<h2 id="log">Log work and focus</h2>
+<p>Press Return in the task’s quick note field to log work without changing progress or the next step. Drafts last only for this session. Use Log progress to adjust the percentage or add blockers and attachments. Drop a file or folder onto the dotted area to link it.</p>
+<p>Start a stopwatch or Pomodoro for one task at a time. Finish to save time, then optionally log progress. Add past time manually if it does not overlap. After a restart, check the paused timer at its last checkpoint before resuming or ending it.</p>
+<p>Capture ideas in Notes &amp; ideas and convert them to tasks when ready. Press <kbd>⌘K</kbd> to search projects, tasks, tags, notes and updates.</p>
+<h2 id="sync">Record work from Codex</h2>
+<ol><li>Put the app in its permanent location. In Manage → Auto sync select an active project and link its development root. Only link trusted folders. Any process with write access there can submit updates.</li>
+<li>Review Configure Codex rules. Copy the rules or write the marked block into <code>AGENTS.md</code>. Other content is preserved. Refresh after moving the app and check local paths before committing.</li>
+<li>Start a new Codex session there. Specify the leaf task and acceptance criteria. For example, ask Codex to sort inventory, check that item counts stay the same and mark done only if the check passes. Only explicit CLI submissions enter the queue.</li>
+<li>Check Sync history and Journal. Sync runs about every five seconds while open or on Sync now. Events wait on disk while closed or paused. Review pending events before resuming after a restore.</li></ol>
+<p>Copy the list command for your app path. Run these examples from the linked root with an existing task name or UUID.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>cli="/Applications/进度簿.app/Contents/MacOS/progressbook-cli"
+"$cli" list
+event=$(uuidgen)
+"$cli" update --id "$event" --task "Sort inventory" --note "Added sort controls" --progress 60 --next "Check counts"
+"$cli" update --task "Sort inventory" --note "Sorting complete" --done --evidence "Item counts match before and after sorting"</code></pre>
+<p>Reuse the same ID and content on retries. Omitting the ID generates a new one. A queued event still needs to be imported. Omit progress to keep the current value. Sync cannot reduce progress. Completion requires evidence, which the app does not independently verify. Undo applies only to the latest synced update for a task and keeps the ID processed.</p>
+<p>Use Locate under Pending to inspect failures. Editors, active timers and prerequisites can delay processing. Review stale entries manually. Move resolved files out of <code>.progressbook/events</code>. The task index, events and archive are plain text. Check Git before sharing. Unlinking leaves files in place. Remove the rules block manually and relink when switching Macs.</p>
+<h2 id="review">Review and share</h2>
+<p>Browse daily entries in Journal and active days in Review. Filter daily, weekly, monthly, project and yearly reports by project. Edit a copy, save a note or export Markdown, PDF or detailed CSV. Only saved time counts. Review work notes and paths before sharing.</p>
+<h2 id="backup">Protect and restore your work</h2>
+<aside>Use Backups → Export all data to keep a separate JSON copy on another drive. Plaintext backups contain attachment paths. Save the files separately. Display preferences stay on this Mac.</aside>
+<ol><li>Open Backup Center to create a manual copy or enable daily or weekly backups before the first change in each period. Manage old copies manually.</li>
+<li>Keep SHA-256 files with snapshots. Choose a backup and check the preview. Without a checksum only the structure is checked. A checksum cannot establish the source.</li>
+<li>End timing before restoring. Restore replaces the library including notes and trash, clears undo history and discards quick drafts. Look for Before restore to recover a different previous file.</li>
+<li>If the library is missing with backups present or cannot be read, writes pause. Restore a valid copy. Damaged files are preserved. If another instance changed the library, export your changes and reopen.</li></ol>
+<p>Keep one instance open. Under <code>~/Library/Application Support/ProgressBook/</code>, the library is <code>book.json</code>, the previous save is <code>book.json.bak</code> and snapshots live in <code>Backups</code>.</p>
+<h2 id="keys">Shortcuts</h2>
+<p>⌘1 Dashboard · ⌘2 Today · ⌘3 Focus · ⌘4 Calendar · ⌘5 Projects</p>
+<p>⇧⌘N New project · ⌘N New task · ⌘K Search · ⌘F Find on page</p>
+<p>⌥⌘I Close details · ⌥⌘Z Undo when idle · ⌘, Settings</p>
+<p>Adjust appearance, text size, density, default view, startup page, daily capacity and the global capture shortcut in Settings.</p>
+<a href="#top">Back to top ↑</a></html>
